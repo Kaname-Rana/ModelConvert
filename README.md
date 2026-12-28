@@ -1,8 +1,8 @@
 # PMX → FBX 转换工具
 
-在 Blender 里跑的无头批处理转换器：**PMX/PMD → FBX**，保留网格、骨架、蒙皮权重、形变键（morph）和贴图材质。
+在 Blender 里跑的无头批处理转换器：**PMX/PMD → FBX**，保留网格、骨架、蒙皮权重、形变键（morph）和贴图材质。需要自己装Blender和MMD插件.
 
-## 本机环境（已配置好）
+## 本机环境
 
 | 项目 | 值 |
 |---|---|
@@ -115,7 +115,7 @@ python make_contact_sheet.py "D:\输出\原神_FBX" "D:\输出\原神_FBX\_总�
 
 ## 转换后一定会丢的东西
 
-- **物理刚体/关节**：278 个刚体、269 个关节全部丢弃（FBX 没有这个概念）。Unity 里要用 DynamicBone / Magica Cloth 重做头发和裙摆。
+- **物理刚体/关节**：刚体、关节全部丢弃（FBX 没有这个概念）。Unity 里要用 DynamicBone / Magica Cloth 重做头发和裙摆。
 - **卡通描边（Edge）**：MMD 的描边是渲染层效果，转格式必丢。
 - **球面贴图（.spa/.sph）与 Toon 贴图**：标准 PBR 没有对应槽位。
 - **后处理**：模型会显得比 MMD 里"发白"，因为只剩漫反射贴图。Unity 里套个 toon shader 就回来了。
@@ -126,8 +126,4 @@ python make_contact_sheet.py "D:\输出\原神_FBX" "D:\输出\原神_FBX\_总�
 2. Model 导入页：`Scale Factor = 1`（尺寸已经在 Blender 里换算好了），`Convert Units` 不用勾。
 3. Rig 页：`Animation Type` 选 **Humanoid** 或 Generic。想用 Humanoid 需要先做骨骼映射，注意这个模型的骨骼名是日文/英文混合的。
 4. Materials 页：`Material Creation Mode` 选 `Standard`，Unity 会自动用 `.fbm` 里的贴图建材质。
-5. 形变键会作为 **Blend Shapes** 出现，77 个表情可以直接用 `SkinnedMeshRenderer.SetBlendShapeWeight` 驱动。
-
-## 版权提醒
-
-该模型自带的 readme 写明：**禁止商用、仅限视频平台投稿、禁止公开用于非 MMD 活动**，版权属蛮啾网络。转换格式本身已经属于"改造"，对外发布前请对照原模型的使用条款。
+5. 形变键会作为 **Blend Shapes** 出现，表情可以直接用 `SkinnedMeshRenderer.SetBlendShapeWeight` 驱动。
